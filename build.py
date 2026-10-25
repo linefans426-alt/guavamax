@@ -288,6 +288,13 @@ MATCH_SPRITE = [
 ]
 MATCH_COLORS = {"K": "#241a3a", "P": "#00e436", "L": "#ff77a8", "R": "#ff004d", "W": "#fff1e8",
                 "Y": "#ffec27", "O": "#ffa300", "B": "#29adff", "U": "#a050d0"}
+MON_SPRITE = [
+    ".......GG.......", "......GLG.......", ".......G........", "....KKKKKKKK....",
+    "...KLLLLLLLLK...", "..KLLLLLLLLLLK..", "..KLWKLLLLWKLK..", "..KLKKLLLLKKLK..",
+    "..KLPLLLLLLPLK..", "..KLLLLKKLLLLK..", "..KLLLLLLLLLLK..", "...KLLLLLLLLK...",
+    "...KDLLLLLLDK...", "....KKDKKDKK....", ".....KK..KK.....", "................",
+]
+MON_COLORS = {"K": "#241a3a", "G": "#008751", "L": "#8be04a", "D": "#3aa858", "W": "#fff1e8", "P": "#ff77a8"}
 COVERS = {"guava": (GUAVA_SPRITE, SPRITE_COLORS), "bug": (BUG_SPRITE, BUG_COLORS),
           "spit": (SPIT_SPRITE, SPIT_COLORS),
           "bricks": (BRICK_SPRITE, BRICK_COLORS),
@@ -297,7 +304,8 @@ COVERS = {"guava": (GUAVA_SPRITE, SPRITE_COLORS), "bug": (BUG_SPRITE, BUG_COLORS
           "snake": (SNAKE_SPRITE, SNAKE_COLORS),
           "sweep": (SWEEP_SPRITE, SWEEP_COLORS),
           "sudoku": (SUDOKU_SPRITE, SUDOKU_COLORS),
-          "match": (MATCH_SPRITE, MATCH_COLORS)}
+          "match": (MATCH_SPRITE, MATCH_COLORS),
+          "mon": (MON_SPRITE, MON_COLORS)}
 
 
 def sprite_svg(rows: list[str], colors: dict[str, str], title: str = "") -> str:
@@ -439,11 +447,12 @@ class Game:
         return f"/arcade/{self.slug}/"
 
 
-def load_games() -> list[Game]:
+def load_games(drafts: bool = False) -> list[Game]:
+    """drafts=False 回傳已發布遊戲；drafts=True 只回傳草稿遊戲（預覽網址 /drafts/arcade/<slug>/）。"""
     games = []
     for path in sorted((CONTENT / "games").glob("*.md")):
         meta, body = parse_front_matter(path.read_text(encoding="utf-8"))
-        if str(meta.get("draft", "")).lower() == "true":
+        if (str(meta.get("draft", "")).lower() == "true") != drafts:
             continue
         games.append(Game(
             slug=meta.get("slug") or path.stem,
@@ -809,19 +818,21 @@ def draft_banner(p: Post) -> str:
     return '<div class="draft-banner">DRAFT・草稿預覽：這篇文章尚未發布，不會出現在文章列表，也不會被搜尋引擎收錄。</div>'
 
 
-def render_drafts(drafts: list[Post]) -> str:
+def render_drafts(drafts: list[Post], draft_games: list | None = None) -> str:
     items = "".join(
         f'<li><a href="/drafts/{d.slug}/">{esc(d.title)}</a>'
         + (f'（排程中：{d.extra["sort"].strftime("%Y.%m.%d %H:%M")} 自動發布）</li>' if d.extra.get("scheduled")
            else f'（草稿，預計 {fmt_date(d.date)}）</li>')
         for d in drafts
+    ) + "".join(
+        f'<li><a href="/drafts/arcade/{g.slug}/">🎮 {esc(g.title)}</a>（遊戲草稿）</li>' for g in (draft_games or [])
     ) or "<li>目前沒有草稿。</li>"
     body = f"""
 <section class="page-head">
   <div class="container narrow">
     <p class="page-kicker">DRAFTS</p>
     <h1 class="page-title">草稿預覽</h1>
-    <p class="page-lead">尚未發布的文章，只有知道網址的人看得到，搜尋引擎不會收錄。</p>
+    <p class="page-lead">尚未發布的文章和遊戲，只有知道網址的人看得到，搜尋引擎不會收錄。</p>
   </div>
 </section>
 <section class="section section-tight">
@@ -867,7 +878,7 @@ def render_arcade(games: list[Game]) -> str:
     return layout(title="像素遊戲廳", description="瀏覽器即可遊玩的像素小遊戲與開發筆記。", path="/arcade/", body=body)
 
 
-def render_game(g: Game, others: list[Game]) -> str:
+def render_game(g: Game, others: list[Game], draft: bool = False) -> str:
     controls = "".join(f"<li>{esc(c)}</li>" for c in g.controls)
     more = "".join(
         f'<a class="post-nav-link" href="{o.url}"><span>也玩玩看 ▶</span>{esc(o.title)}</a>' for o in others
@@ -883,7 +894,9 @@ def render_game(g: Game, others: list[Game]) -> str:
         "inLanguage": SITE["lang"],
     }
     head_extra = f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>'
-    body = f"""
+    banner = ('<div class="draft-banner">DRAFT・草稿預覽：這款遊戲尚未發布，不會出現在遊戲廳，也不會被搜尋引擎收錄。</div>'
+              if draft else "")
+    body = f"""{banner}
 <section class="page-head game-head">
   <div class="container narrow">
     <p class="page-kicker"><a href="/arcade/">ARCADE</a> ▶ {esc(g.title_en)}</p>
@@ -912,8 +925,9 @@ def render_game(g: Game, others: list[Game]) -> str:
 <script src="/games/px.js?v={BUILD_ID}"></script>
 <script src="/games/{g.script}?v={BUILD_ID}"></script>
 """
-    return layout(title=g.title, description=g.description, path=g.url, body=body,
-                  head_extra=head_extra, body_class="page-game")
+    path = f"/drafts/arcade/{g.slug}/" if draft else g.url
+    return layout(title=g.title, description=g.description, path=path, body=body,
+                  head_extra="" if draft else head_extra, body_class="page-game", noindex=draft)
 
 
 def contact_form(intro: str = "") -> str:
@@ -1076,7 +1090,10 @@ def build() -> None:
         next_post = posts[i - 1] if i > 0 else None
         write(p.url, render_post(p, prev_post, next_post))
     drafts = load_posts(drafts=True)
-    write("/drafts/", render_drafts(drafts))
+    draft_games = load_games(drafts=True)
+    write("/drafts/", render_drafts(drafts, draft_games))
+    for g in draft_games:
+        write(f"/drafts/arcade/{g.slug}/", render_game(g, games, draft=True))
     for d in drafts:
         html_out = render_post(d, None, None, draft=True)
         # 草稿之間互相連結時，預覽版改連到草稿網址
@@ -1104,7 +1121,7 @@ def build() -> None:
     if SITE.get("adsense_client"):
         pub = SITE["adsense_client"].replace("ca-", "")
         (DIST / "ads.txt").write_text(f"google.com, {pub}, DIRECT, f08c47fec0942fa0\n", encoding="utf-8")
-    print(f"Built {len(posts)} post(s), {len(drafts)} draft(s), {len(games)} game(s) → {DIST}")
+    print(f"Built {len(posts)} post(s), {len(drafts)} draft(s), {len(games)} game(s), {len(draft_games)} draft game(s) → {DIST}")
 
 
 if __name__ == "__main__":
