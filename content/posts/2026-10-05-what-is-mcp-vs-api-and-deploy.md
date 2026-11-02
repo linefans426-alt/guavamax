@@ -59,6 +59,28 @@ slug: what-is-mcp-vs-api-and-deploy
 
 用比喻來說：**API 是廚房的出餐口，MCP 是附上照片和說明的菜單。**工程師看文件就知道怎麼呼叫 API，但 AI 需要一份清楚的菜單，才知道有哪些工具、各自做什麼、要給什麼參數。
 
+<div class="flow-compare" markdown="0">
+  <div class="flow-card">
+    <p class="flow-label">API・流程寫死在程式裡</p>
+    <div class="flow-row">
+      <span class="flow-node">你的程式</span><span class="flow-arrow">▶</span>
+      <span class="flow-node is-hand">呼叫 API</span><span class="flow-arrow">▶</span>
+      <span class="flow-node">服務回傳資料</span>
+    </div>
+    <p class="flow-note">什麼時候呼叫、帶什麼參數，都是<strong>工程師事先寫好</strong>的</p>
+  </div>
+  <div class="flow-card is-agent">
+    <p class="flow-label">MCP・讓 AI 自己決定要不要用</p>
+    <div class="flow-row">
+      <span class="flow-node">使用者對話</span><span class="flow-arrow">▶</span>
+      <span class="flow-node is-brain">AI 看工具清單</span><span class="flow-arrow">▶</span>
+      <span class="flow-node is-hand">MCP Server</span><span class="flow-arrow">▶</span>
+      <span class="flow-node is-eye">底層還是 API</span>
+    </div>
+    <p class="flow-note">MCP 多了一層「說明書」，AI 才知道<strong>有哪些工具、何時該用</strong></p>
+  </div>
+</div>
+
 | | API | MCP |
 | --- | --- | --- |
 | **設計給誰用** | 程式、工程師 | AI 模型 |
@@ -100,6 +122,8 @@ slug: what-is-mcp-vs-api-and-deploy
 **API 是地基，MCP 是給 AI 的入口。**已經有 API 的服務，只要加一層薄薄的 MCP Server 就能讓 AI 使用。
 
 ## 實作：用 Python 寫一個 MCP Server
+
+<!-- 📷 補圖：MCP Server 在 Claude 裡被呼叫成功的截圖 -->
 
 接下來做一個簡單的「筆記」MCP Server，提供兩個工具：**新增筆記**和**搜尋筆記**。做好之後，你就能對 AI 說「幫我記下週五要交報告」，它會自己呼叫工具存起來。
 
@@ -371,7 +395,7 @@ MCP 讓 AI 能動手做事，也帶來新的風險：
 3. **小心提示詞注入**：工具回傳的內容（例如網頁、信件）可能藏有惡意指令，試圖讓 AI 做其他事。
 4. **金鑰不要寫死在程式碼或 Git 裡**：一律用環境變數管理，外洩時才能快速更換。
 
-## 結語
+## 重點回顧
 
 整理一下這篇的重點：
 

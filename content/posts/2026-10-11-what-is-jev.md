@@ -13,7 +13,7 @@ slug: what-is-jev
 
 這篇整理我理解的 Jev，以及它跟一般 AI 的差別。
 
-## 先說結論
+## 三句話看懂 Jev
 
 - **Jev 不寫字，只做判斷**：你給它選項，它回答「選哪個」和「有多確定」，不會產生回覆、程式碼或解釋。
 - **最適合的工作是分流**：客服意圖分類、要不要轉真人、該看哪份知識檔、該用哪個模型。
@@ -69,6 +69,19 @@ Jev 的輸出不是一段文字，而是有型別的答案。官方把問題分�
 - 客人生氣分數 ≥ 1.5 → 直接轉真人
 - 信心低於 0.7 → 交給 LLM 再判斷一次，或轉真人
 
+<div class="flow-compare" markdown="0">
+  <div class="flow-card is-agent">
+    <p class="flow-label">JEV・先秒判通道</p>
+    <div class="flow-row">
+      <span class="flow-node">客人訊息</span><span class="flow-arrow">▶</span>
+      <span class="flow-node is-brain">Jev 選通道＋信心值</span><span class="flow-arrow">▶</span>
+      <span class="flow-node is-hand">照通道跑流程</span>
+    </div>
+    <p class="flow-loop">信心太低 ▶ 交給 LLM 或轉真人</p>
+    <p class="flow-note">大部分訊息在這一步就分流完成，<strong>不用每句都叫大模型</strong></p>
+  </div>
+</div>
+
 這就是 Jev 最擅長的事：**把很多種說法，收斂成少數幾條固定通道**。
 
 ## Jev 跟一般 AI（LLM）差在哪？
@@ -86,6 +99,8 @@ Jev 的輸出不是一段文字，而是有型別的答案。官方把問題分�
 價格的部分，官方目前標價是每百萬輸入 token 0.042 美元，輸出免費。對照一般 LLM 的價格，拿來做大量分類幾乎可以不用算成本。
 
 ## 套進知識庫流程：哪一步換成 Jev？
+
+<!-- 📷 補圖：自己 LINE 客服分流的對話截圖（遮個資） -->
 
 我自己設計知識庫客服時，會把動作拆成好幾次 AI 呼叫（細節可以看 [RAG 入門那篇的兩段式 AI 路由](/posts/rag-intro/)）：
 
@@ -169,7 +184,7 @@ Jev 目前只支援文字輸入。客人傳商品照片說「這個壞了」，�
 - 要處理圖片、語音
 - 資料完全不能離開公司內網（可以考慮自架 Open Jev 類型的方案）
 
-## 結語
+## 結語：快判斷，加上慢思考
 
 我對 Jev 的理解是：它不是要跟 ChatGPT、Claude 比誰比較聰明，而是**把「判斷該走哪條路」這件事，從大模型手上拿出來**。
 

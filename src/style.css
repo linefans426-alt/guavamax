@@ -103,7 +103,7 @@ a:hover { color: var(--ink); }
 :focus-visible { outline: 3px dashed var(--pink); outline-offset: 3px; }
 
 /* ── 像素字型工具 ── */
-.pixel, .brand-name, .nav-link, .px-btn, .tag, .cat-tab, .cat-badge, .tag-group-title, .empty-slot, .section-title, .page-title, .page-kicker,
+.author-kicker, .author-name, .pixel, .brand-name, .nav-link, .px-btn, .tag, .cat-tab, .cat-badge, .tag-group-title, .empty-slot, .section-title, .page-title, .page-kicker,
 .hero-title, .hero-kicker, .press-start, .stat-bar, .slot-head, .slot-title, .post-title,
 .prose h2, .toc summary, .post-end-title, .cabinet-name, .cabinet-status, .go-title,
 .go-continue, .xp-label, .copy-btn, .footer-title, .admonition-title, .coin-slot, .section-more,
@@ -607,3 +607,18 @@ html.px-fs-lock, html.px-fs-lock body { overflow: hidden; overscroll-behavior: n
 /* 直式遊戲畫面 */
 .game-frame.is-portrait { max-width: 420px; margin: 0 auto; }
 .game-canvas.is-portrait { aspect-ratio: 5 / 8; }
+
+/* ── 文章圖片 ── */
+.post-figure { margin: 1.6em 0; }
+.post-figure img { display: block; width: 100%; height: auto; border: var(--px) solid var(--line); box-shadow: 6px 6px 0 var(--shadow); background: var(--surface); }
+.post-figure figcaption { margin-top: 10px; font-size: 14px; color: var(--ink-soft); text-align: center; }
+
+/* ── 作者介紹 ── */
+.author-box { display: grid; grid-template-columns: 72px 1fr; gap: 18px; align-items: start; margin: 48px 0 0; padding: 20px; background: var(--surface); border: var(--px) solid var(--line); box-shadow: 6px 6px 0 var(--shadow); }
+.author-avatar { width: 72px; height: 72px; padding: 8px; background: var(--pink-soft); border: 2px solid var(--line); }
+.author-avatar svg { width: 100%; height: 100%; display: block; }
+.author-kicker { margin: 0; font-size: 12px; color: var(--green); }
+.author-name { margin: 2px 0 8px; font-size: 20px; color: var(--ink); }
+.author-bio { margin: 0 0 10px; font-size: 15px; line-height: 1.7; color: var(--ink-soft); }
+.author-links { display: flex; flex-wrap: wrap; gap: 14px; margin: 0; font-size: 14px; }
+@media (max-width: 520px) { .author-box { grid-template-columns: 1fr; } .author-avatar { width: 56px; height: 56px; } }

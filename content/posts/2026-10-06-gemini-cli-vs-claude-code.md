@@ -32,6 +32,8 @@ Google 也說明，Antigravity CLI 初期**不會和 Gemini CLI 的功能完全�
 
 ## 功能比較表
 
+<!-- 📷 補圖：兩個工具處理同一個任務的畫面截圖 -->
+
 | | Google（Gemini CLI／Antigravity CLI） | Claude Code |
 | --- | --- | --- |
 | **開發商** | Google | Anthropic |

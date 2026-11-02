@@ -398,6 +398,8 @@ def load_posts(drafts: bool = False) -> list[Post]:
     posts = []
     for path in sorted((CONTENT / "posts").glob("*.md")):
         meta, body = parse_front_matter(path.read_text(encoding="utf-8"))
+        # <!-- ... --> 是寫給自己看的備註（例如「這裡補截圖」），不輸出到網頁
+        body = re.sub(r"<!--.*?-->\n?", "", body, flags=re.S)
         md = make_md()
         body_html = md.convert(body)
         body_html = enhance_html(body_html)
@@ -471,6 +473,12 @@ def load_games(drafts: bool = False) -> list[Game]:
 
 
 def enhance_html(body: str) -> str:
+    # 單獨一行的圖片 → 加上圖說（用 alt 文字），並延遲載入
+    body = re.sub(
+        r'<p><img alt="([^"]*)" src="([^"]+)"\s*/?></p>',
+        r'<figure class="post-figure"><img src="\2" alt="\1" loading="lazy"><figcaption>\1</figcaption></figure>',
+        body,
+    )
     # 程式碼區塊外包一層，加上「複製」按鈕
     body = re.sub(
         r'<div class="highlight">',
@@ -797,6 +805,7 @@ def render_post(p: Post, prev_post: Post | None, next_post: Post | None, draft: 
     <div class="prose">
 {p.body_html}
     </div>
+    {author_box()}
     <div class="post-end">
       <p class="post-end-title">STAGE CLEAR!</p>
       <p>獲得 EXP +{p.minutes * 10}。有問題或想看的主題，歡迎<a href="/contact/" class="contact-link">寫信告訴我</a>。</p>
@@ -809,6 +818,20 @@ def render_post(p: Post, prev_post: Post | None, next_post: Post | None, draft: 
     path = f"/drafts/{p.slug}/" if draft else p.url
     return layout(title=p.title, description=p.description, path=path, body=body,
                   og_type="article", head_extra=head_extra, body_class="page-post", noindex=draft)
+
+
+def author_box() -> str:
+    """每篇文章結尾的作者介紹。"""
+    avatar = sprite_svg(GUAVA_SPRITE, SPRITE_COLORS)
+    return f"""<aside class="author-box" aria-label="關於作者">
+      <div class="author-avatar">{avatar}</div>
+      <div class="author-text">
+        <p class="author-kicker">WRITTEN BY</p>
+        <p class="author-name">GUAVAMAX 站長</p>
+        <p class="author-bio">十多年經驗的軟體開發者，PHP／Laravel 出身，目前在新創公司負責技術決策，專注 AI 導入應用與 LINE 應用開發。這裡分享自己在工作上實際做過的案例、踩過的坑，以及對新技術的觀察。</p>
+        <p class="author-links"><a href="/about/">更多關於我</a><a href="/posts/">所有文章</a><a href="/arcade/">像素遊戲廳</a></p>
+      </div>
+    </aside>"""
 
 
 def draft_banner(p: Post) -> str:
