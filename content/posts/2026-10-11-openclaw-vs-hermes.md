@@ -1,11 +1,11 @@
 ---
 title: OpenClaw 和 Hermes 差在哪？從「棄養龍蝦潮」看 AI Agent 該怎麼選
 description: 2026 年初大家瘋「養龍蝦」，幾個月後卻出現棄養潮，Hermes Agent 接著竄起。這篇整理 OpenClaw 和 Hermes 的差異、該怎麼選、龍蝦為什麼被棄養，以及個人 AI Agent 接下來的發展。
-date: 2026-10-11 20:30
+date: 2026-11-02 10:00
+updated: 2026-11-02
 category: dev
 tags: [AI Agent, OpenClaw, Hermes, MCP, 工具比較]
 slug: openclaw-vs-hermes
-draft: true
 ---
 
 2026 年初，「養龍蝦」突然變成全民運動。大家在家裡的電腦、迷你主機、雲端主機裝上 OpenClaw，讓它幫忙收信、整理資料、上網爬文，甚至直接操作電腦。
@@ -97,7 +97,7 @@ OpenClaw 本身免費，但要接 AI 模型的 API，用多少付多少。它為
 
 剛好在這段時間，Hermes 的學習迴圈開始被討論。到 2026 年 5 月，Hermes 在 OpenRouter 上每天消耗的 token 量已經超過 OpenClaw，排名第一；而 OpenClaw 在 GitHub 的每週新增星數，從 2 月高峰的每週約 4 萬顆，掉到每週不到 2 千顆。
 
-不過要注意，**OpenClaw 的總星數和下載量仍然遠多於 Hermes**。所謂棄養潮，比較像是熱潮退燒、使用者重新分流，而不是龍蝦被淘汰了。
+不過要注意，**OpenClaw 的總星數和下載量仍然遠多於 Hermes**。到 2026 年 10 月初，OpenClaw 在 GitHub 上大約有 39 萬顆星，Hermes 則成長到大約 25 萬顆。所謂棄養潮，比較像是熱潮退燒、使用者重新分流，而不是龍蝦被淘汰了。
 
 ## 那 Hermes 就比較安全嗎？
 
@@ -138,11 +138,11 @@ OpenClaw 本身免費，但要接 AI 模型的 API，用多少付多少。它為
 
 ### 2. 記憶和自我學習會變成主戰場
 
-Hermes 的學習迴圈證明了「越用越好用」是能留住人的。OpenClaw 這邊也在補，例如會偵測你的糾正、建議建立技能的 Skill Workshop，以及把短期資訊整理成長期記憶的 Dreaming 機制。兩邊會越來越像。
+Hermes 的學習迴圈證明了「越用越好用」是能留住人的。OpenClaw 這邊也在補：2026 年 8 月推出的 2.0 版加入了會偵測你的糾正、建議建立技能的 Skill Workshop，而且**自我學習改成預設開啟**；再加上把短期資訊整理成長期記憶的 Dreaming 機制，龍蝦其實也開始往「垂直擴展」靠攏。另一邊，Hermes 也加了群組裡多個具名 Agent 的 Bot Mode，往「平面」延伸。兩邊會越來越像。
 
 ### 3. MCP 和技能標準化，框架差距會縮小
 
-當工具都透過 MCP 接、技能都照共通格式寫，換框架的成本就會變低。到時候選擇的關鍵，會從「功能」變成「生態系、穩定度和維運成本」。
+現在兩邊都已經同時支援當 MCP 的使用端和服務端，當工具都透過 MCP 接、技能都照共通格式寫，換框架的成本就會變低。到時候選擇的關鍵，會從「功能」變成「生態系、穩定度和維運成本」。
 
 ### 4. 成本控制會變成標配
 
@@ -170,5 +170,6 @@ ChatGPT、Claude、Gemini 都在把排程、操作電腦、連接外部工具做
 - [Hermes Agent 官方文件](https://hermes-agent.nousresearch.com/docs)
 - [Hostinger：Hermes Agent vs. OpenClaw](https://www.hostinger.com/tutorials/?p=150119)
 - [Rost Glukhov：OpenClaw vs Hermes Agent 星數、下載量與使用量](https://www.glukhov.org/ai-systems/comparisons/openclaw-hermes-alternatives-popularity/)
+- [Felipe Fontoura：Hermes Agent vs OpenClaw（2026 年 10 月原始碼比較）](https://felipefontoura.com/articles/hermes-agent-vs-openclaw/)
 - [36Kr：Why Can Hermes Replace OpenClaw in Just Two Months?](https://eu.36kr.com/en/p/3767963450196480)
 - [Falcao：Hermes Agent vs OpenClaw](https://falcao.org/posts/hermes-agent-vs-openclaw/)
