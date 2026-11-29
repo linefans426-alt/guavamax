@@ -7,7 +7,6 @@ script: guava-island.js
 cover: mon
 order: -8
 portrait: true
-draft: true
 controls: [手機：直接按畫面下方的十字鍵、A、B、START, 點遊戲畫面也等於按 A, 鍵盤：方向鍵或 W A S D 移動, Z／空白鍵／Enter = A, X／Esc = B, C 或 Shift = START（選單）, 「全螢幕」按鈕]
 ---
 
