@@ -1,11 +1,10 @@
 ---
 title: PHP 兩次重大漏洞、91APP 遭駭：AI 正在把藏了十幾年的小問題全部翻出來
 description: 2026 年 10 月 PHP2Shell、11 月 phpAfterShell，兩次 PHP 重大漏洞都是 AI 輔助找出來的；同一時間 91APP 被 AI 自動化工具入侵，影響近 480 萬消費者。這篇整理事件經過、為什麼現在才被抓出來，以及我對「AI 全面掃蕩小問題」的看法。
-date: 2026-11-28 15:00
+date: 2026-11-30 03:37
 category: dev
 tags: [資安, PHP, Python, AI 應用]
 slug: ai-finds-old-bugs
-draft: true
 ---
 
 我寫 PHP 十多年，10 月底那幾天大概是我這輩子收到最多「PHP 是不是要完蛋了」詢問的時候。
